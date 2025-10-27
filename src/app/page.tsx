@@ -13,7 +13,7 @@ import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Calendar, Clock, Users, Target, TrendingUp, Phone, MapPin, User, Building, FileText, Plus, Upload, X, FileIcon } from 'lucide-react'
+import { Calendar, Clock, Users, Target, TrendingUp, Phone, MapPin, User, Building, FileText, Plus, Upload, X, FileIcon, Mail } from 'lucide-react'
 
 interface ActivityEntry {
   id: string
@@ -292,10 +292,25 @@ export default function SalesReport() {
         {/* Header */}
         <Card className="bg-white shadow-sm">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold text-gray-900">
-              SALES ACTIVITY MONITORING REPORT
-            </CardTitle>
-            <p className="text-sm text-gray-600">FTD: Follow-Through Day, MTD: Month-To-Date</p>
+            <div className="flex flex-col items-center space-y-4">
+              <div className="flex items-center space-x-4">
+                <img
+                  src="/raaga-logo.png"
+                  alt="Raaga Mayuri Builders"
+                  className="w-16 h-16 object-contain"
+                />
+                <div className="text-left">
+                  <CardTitle className="text-2xl font-bold text-gray-900">
+                    SALES ACTIVITY MONITORING REPORT
+                  </CardTitle>
+                  <p className="text-sm text-gray-600">FTD: Follow-Through Day, MTD: Month-To-Date</p>
+                </div>
+              </div>
+              <div className="text-sm text-gray-600 space-y-1">
+                <p className="font-semibold text-orange-600">RAAGA MAYURI BUILDERS</p>
+                <p className="text-xs">A Planned Community</p>
+              </div>
+            </div>
           </CardHeader>
         </Card>
 
@@ -416,7 +431,7 @@ export default function SalesReport() {
                     💡 Tip: You can add multiple clients for the same time slot and upload supporting documents for offline work
                   </p>
                   <p className="text-sm text-amber-600 bg-amber-50 p-2 rounded border border-amber-200">
-                    🔒 <strong>Important:</strong> Default time slots (marked with "Fixed" badge) cannot be deleted to ensure proper reporting. Only dynamically added activities can be removed.
+                    🔒 <strong>Important:</strong> Default time slots cannot be deleted to ensure proper reporting. Only dynamically added activities can be removed.
                   </p>
                 </div>
               </CardHeader>
@@ -444,9 +459,6 @@ export default function SalesReport() {
                               {activity.time}
                               {activity.isOffline && (
                                 <Badge variant="outline" className="text-xs">Offline</Badge>
-                              )}
-                              {activity.isFixedTimeSlot && (
-                                <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800 border-amber-200">Fixed</Badge>
                               )}
                             </div>
                             {activity.isOffline && (
@@ -818,6 +830,29 @@ export default function SalesReport() {
             {isLoading ? 'Submitting...' : 'Submit Sales Report'}
           </Button>
         </div>
+
+        {/* Footer with Contact Information */}
+        <Card className="bg-white shadow-sm">
+          <CardContent className="pt-6">
+            <div className="text-center space-y-2">
+              <div className="flex items-center justify-center space-x-2 text-orange-600">
+                <Building className="w-5 h-5" />
+                <span className="font-semibold">RAAGA MAYURI BUILDERS</span>
+              </div>
+              <div className="flex items-center justify-center space-x-4 text-sm text-gray-600">
+                <div className="flex items-center space-x-1">
+                  <Phone className="w-4 h-4" />
+                  <span>+91-934-658-8679</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <Mail className="w-4 h-4" />
+                  <span>contact@raagamayuribuilders.com</span>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500">© 2024 Raaga Mayuri Builders. All rights reserved.</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   )
